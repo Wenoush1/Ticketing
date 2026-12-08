@@ -142,7 +142,7 @@ You may write and change code in `/frontend` freely. Keep it simple and conventi
 
 ## API contract
 
-- The backend exposes OpenAPI via springdoc at `http://localhost:8080/v3/api-docs`
+- The backend exposes OpenAPI via springdoc at `http://localhost:8081/v3/api-docs`
   (Swagger UI at `/swagger-ui.html`).
 - The frontend generates TypeScript types and the client from that spec with
   `npm run gen:api` (openapi-typescript + openapi-fetch).
@@ -175,12 +175,12 @@ docker compose up -d                 # start Postgres (and later other services)
 docker compose down                  # stop
 
 # Backend (run from /backend)
-./mvnw spring-boot:run               # run the app on :8080
+./mvnw spring-boot:run               # run the app on :8081 (local profile)
 ./mvnw test                          # unit and integration tests
 ./mvnw verify                        # full build
 
 # Frontend (run from /frontend)
-npm run dev                          # dev server on :5173, proxies /api to :8080
+npm run dev                          # dev server on :5173, proxies /api to :8081
 npm run gen:api                      # regenerate API client from the backend's OpenAPI spec
 npm run build
 ```
