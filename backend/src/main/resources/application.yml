@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: ticketing
+  profiles:
+    # Used only when no profile is set explicitly, so `./mvnw spring-boot:run` picks up "local".
+    default: local
+  jpa:
+    hibernate:
+      # Flyway owns the schema. Hibernate only checks that entities match it.
+      ddl-auto: validate
+    # Don't keep the DB session open during view rendering; lazy loading outside a transaction fails fast instead.
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+
+---
+# Local development: matches the Postgres service in the root docker-compose.yml
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ticketing
+    username: ticketing
+    password: ticketing
