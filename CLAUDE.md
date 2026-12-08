@@ -62,7 +62,7 @@ frontend/src/
 
 ## Current stage
 
-> **Stage 1**: update this line when moving on.
+> **Stage 2**: update this line when moving on.
 
 ## Roadmap
 
